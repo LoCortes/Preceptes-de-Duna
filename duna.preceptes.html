@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efede5">
+    <title>Preceptes de Duna</title>
+    <link rel="stylesheet" href="duna.preceptes.css">
+</head>
+<body>
+    <main class="app">
+        <header class="page-header">
+            <h1>Preceptes de Duna</h1>
+        </header>
+
+        <section id="menuView" class="menu-view" aria-labelledby="menuHeading">
+            <h2 id="menuHeading">Tria una aventura</h2>
+            <div class="adventure-menu">
+                <button class="adventure-card" type="button" data-adventure="novembre">
+                    <span class="adventure-number">I</span>
+                    <span>
+                        <strong>Primer sagrat precepte</strong>
+                        <small>Preceptes de Duna</small>
+                    </span>
+                </button>
+                <button class="adventure-card" type="button" data-adventure="desembre">
+                    <span class="adventure-number">II</span>
+                    <span>
+                        <strong>Segon sagrat precepte</strong>
+                        <small>Desembre en flames</small>
+                    </span>
+                </button>
+                <button class="adventure-card" type="button" data-adventure="aliatge">
+                    <span class="adventure-number">III</span>
+                    <span>
+                        <strong>Tercer sagrat precepte</strong>
+                        <small>Aliatge de Llei</small>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <section id="gameView" class="game-view" hidden>
+            <header class="game-header">
+                <button id="menuBtn" class="button button-quiet" type="button">Torna al menú</button>
+                <div>
+                    <p id="gameEyebrow" class="eyebrow"></p>
+                    <h2 id="gameTitle"></h2>
+                </div>
+            </header>
+
+            <section class="panel story-panel" aria-labelledby="storyHeading">
+                <div class="story-grid">
+                    <div>
+                        <p class="eyebrow">La història</p>
+                        <h2 id="storyHeading"></h2>
+                        <div id="storyText"></div>
+                        <details id="referenceDetails" class="story-reference" hidden>
+                            <summary>Consulta el document original de l’enigma</summary>
+                            <div id="referenceContent" class="story-reference-content"></div>
+                        </details>
+                    </div>
+                    <div class="story-rules">
+                        <h2>Com descobrir el missatge</h2>
+                        <p>Mou-te en línia recta el nombre exacte d’espais indicat pel precepte i després tria una nova direcció, sempre ortogonalment.</p>
+                        <p>No pots travessar muntanyes, rius ni llacs. Cada pont o passarel·la es pot fer servir una única vegada i compta totes les caselles de la travessia.</p>
+                        <p id="specialRules"></p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="game-layout">
+                <section class="panel map-panel" aria-labelledby="mapHeading">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="mapHeading">Mapa</h2>
+                            <p class="muted">Pots tornar a visitar els monòlits. Els ponts i les passarel·les només es poden travessar una vegada.</p>
+                        </div>
+                    </div>
+                    <div class="board-viewport">
+                        <div id="board" class="adventure-board" role="grid" aria-label="Mapa de l'aventura"></div>
+                    </div>
+                    <ul id="legend" class="legend" aria-label="Llegenda del mapa"></ul>
+                </section>
+
+                <aside class="panel game-panel">
+                    <section aria-labelledby="moveHeading">
+                        <div class="section-heading">
+                            <div>
+                                <h2 id="moveHeading">El teu viatge</h2>
+                                <p id="turnInfo" class="turn-info" aria-live="polite"></p>
+                            </div>
+                            <button id="resetBtn" class="button button-quiet" type="button">Reiniciar</button>
+                        </div>
+
+                        <div id="letterChoiceWrap" class="tile-choice" role="group" aria-labelledby="letterChoiceLabel" hidden>
+                            <label id="letterChoiceLabel" for="letterChoice"></label>
+                            <select id="letterChoice">
+                                <option value="">Tria una lletra</option>
+                            </select>
+                            <div class="tile-choice-actions">
+                                <button id="confirmLetterChoiceBtn" class="button button-secondary" type="button" disabled>Confirma la lletra</button>
+                                <button id="cancelLetterChoiceBtn" class="button button-quiet" type="button">Cancel·la</button>
+                            </div>
+                        </div>
+
+                        <div class="direction-pad" role="group" aria-label="Tria la direcció del moviment">
+                            <button class="direction-button up" type="button" data-direction="up" aria-label="Amunt"><span>↑</span><span>Amunt</span></button>
+                            <button class="direction-button left" type="button" data-direction="left" aria-label="Esquerra"><span>←</span><span>Esquerra</span></button>
+                            <button class="direction-button right" type="button" data-direction="right" aria-label="Dreta"><span>→</span><span>Dreta</span></button>
+                            <button class="direction-button down" type="button" data-direction="down" aria-label="Avall"><span>↓</span><span>Avall</span></button>
+                        </div>
+
+                        <div class="action-row">
+                            <button id="undoBtn" class="button button-secondary" type="button" disabled>Desfer últim moviment</button>
+                        </div>
+                        <p id="moveFeedback" class="feedback" role="status" aria-live="polite"></p>
+                    </section>
+
+                    <section class="message-section" aria-labelledby="messageHeading">
+                        <div class="section-heading">
+                            <div>
+                                <h2 id="messageHeading">Missatge dels monòlits</h2>
+                                <p class="muted">Les lletres apareixen en l’ordre del recorregut.</p>
+                            </div>
+                        </div>
+                        <div id="letterGroups" class="letter-groups" aria-live="polite"></div>
+                        <div class="copy-solution-row">
+                            <button id="copySolutionBtn" class="copy-solution-button" type="button" aria-label="Copia la solució" title="Copia la solució" hidden>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="8" y="8" width="12" height="13" rx="2"></rect>
+                                    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="copySolutionFeedback" class="copy-solution-feedback" role="status" aria-live="polite"></p>
+                    </section>
+
+                    <p id="storageNotice" class="storage-notice" role="status" aria-live="polite"></p>
+                </aside>
+            </div>
+
+            <section id="formPanel" class="panel form-panel" aria-labelledby="formHeading" hidden>
+                <details class="story-reference">
+                    <summary id="formHeading"></summary>
+                    <div class="story-reference-content">
+                        <iframe id="formIframe" title="" loading="lazy" allowfullscreen></iframe>
+                        <p><a id="formLink" href="#" target="_blank" rel="noopener noreferrer">Obre el formulari en una pestanya nova</a></p>
+                    </div>
+                </details>
+            </section>
+        </section>
+    </main>
+    <script src="duna.preceptes.js"></script>
+</body>
+</html>

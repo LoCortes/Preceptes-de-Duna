@@ -80,8 +80,8 @@ const adventures = {
             "Les ruïnes d’un castell no tenen lletra i no s’hi pot acabar el moviment. Les caselles «?» que les envolten amaguen lletres que hauràs de deduir."
         ],
         reference: {
-            embedUrl: "https://app.box.com/embed/s/rtapx96d21w983glfuqgn1t080xifhmf",
-            url: "https://vicenccortesolea.box.com/s/rtapx96d21w983glfuqgn1t080xifhmf",
+            embedUrl: "https://app.box.com/embed/s/1hky7fbn1pklhgewex2sjd2cfd3g4lhm",
+            url: "https://vicenccortesolea.box.com/s/1hky7fbn1pklhgewex2sjd2cfd3g4lhm",
             title: "Document original de l’enigma Aliatge de Llei"
         },
         specialRules: "Cada monòlit dels cinc vents té una vocal pròpia: tria-la en arribar-hi. A les caselles «?» la lletra és desconeguda: tria-la en arribar-hi. Les ruïnes «¬» no tenen lletra; s’hi pot passar tantes vegades com calgui, però no s’hi pot acabar el moviment.",
